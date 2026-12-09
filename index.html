@@ -3,7 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#145c49" id="themeColorMeta">
+<meta name="theme-color" content="#12342b" id="themeColorMeta">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>수생원 기말고사 · Week 6–12 시험대비</title>
 <style>
 :root{
@@ -392,6 +398,42 @@ th{background:var(--surface-2);color:var(--accent-ink);font-weight:750}
 tr:last-child td{border-bottom:0}
 
 /* Prominent Exam Quick-Launch Hub (Above the Fold!) */
+.pwa-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  padding:9px 12px;
+  margin:10px 0 0;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  font-size:12.5px;
+}
+.pwa-status{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-weight:750;
+  color:var(--ink-2);
+}
+.pwa-status.ready{color:var(--right-ink)}
+.pwa-dot{
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:#d97706;
+  flex-shrink:0;
+}
+.pwa-status.ready .pwa-dot{background:var(--right-border)}
+.pwa-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.pwa-btn{
+  min-height:32px;
+  padding:4px 10px;
+  font-size:12px;
+  border-radius:9px;
+}
 .quick-hub{
   margin:14px 0 4px;
   padding:14px;
@@ -1245,6 +1287,13 @@ tr:last-child td{border-bottom:0}
           <span><strong>12월 10일(목) 13:30</strong> · Classroom</span>
           <span>범위 <strong>Week 6–12 (10/15 강의 ~ 마지막 강의자료)</strong></span>
           <span>형식 <strong>전 문항 영어 · 객관식 10 + 단답·서술형 3 (총 13문항)</strong></span>
+        </div>
+        <div class="pwa-bar" id="pwaBar">
+          <span class="pwa-status" id="pwaStatus"><span class="pwa-dot"></span><span id="pwaStatusText">오프라인 캐시 확인 중…</span></span>
+          <div class="pwa-actions">
+            <button type="button" class="pwa-btn primary" id="pwaInstallBtn" hidden>📲 갤럭시 앱 설치</button>
+            <button type="button" class="pwa-btn" id="pwaRecacheBtn" title="도표 17종 포함 전체 오프라인 저장 확인">✈ 오프라인 저장</button>
+          </div>
         </div>
         <div class="quick-hub" aria-label="예상문제 바로가기">
           <div class="quick-hub-head">
@@ -2173,6 +2222,123 @@ $('mobTimerReset').addEventListener('click', () => {
   timerResetFn();
   toast('타이머를 20:00으로 초기화했습니다.');
 });
+
+/* PWA Install & Offline Airplane-Mode Caching */
+let deferredInstallPrompt = null;
+const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+
+function setPwaStatus(ready, msg) {
+  const st = $('pwaStatus');
+  const tx = $('pwaStatusText');
+  if (st) st.classList.toggle('ready', Boolean(ready));
+  if (tx) tx.textContent = msg;
+}
+
+async function checkOfflineCacheCount() {
+  if (!('caches' in window)) return 0;
+  try {
+    const keys = await caches.keys();
+    let figCount = 0;
+    let hasHtml = false;
+    for (const k of keys) {
+      const c = await caches.open(k);
+      const reqs = await c.keys();
+      for (const r of reqs) {
+        if (r.url.includes('/assets/fig_')) figCount++;
+        if (r.url.endsWith('/') || r.url.endsWith('/index.html')) hasHtml = true;
+      }
+    }
+    return hasHtml ? figCount : 0;
+  } catch (e) {
+    return 0;
+  }
+}
+
+async function refreshOfflineStatus() {
+  const figCount = await checkOfflineCacheCount();
+  const modePrefix = isStandalone ? '개인 앱 · ' : '';
+  if (figCount >= 17) {
+    setPwaStatus(true, `${modePrefix}✈ 비행기 오프라인 준비 완료 (도표 ${figCount}종 저장됨)`);
+    if ($('pwaRecacheBtn')) $('pwaRecacheBtn').textContent = '✓ 저장 확인';
+  } else if (!navigator.onLine) {
+    setPwaStatus(false, '현재 오프라인 상태입니다.');
+  } else {
+    setPwaStatus(false, `${modePrefix}오프라인 데이터 저장 중…`);
+  }
+}
+
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = $('pwaInstallBtn');
+  if (btn && !isStandalone) btn.hidden = false;
+});
+
+window.addEventListener('appinstalled', () => {
+  deferredInstallPrompt = null;
+  if ($('pwaInstallBtn')) $('pwaInstallBtn').hidden = true;
+  toast('수생원 기말 앱이 홈 화면에 설치되었습니다!');
+  refreshOfflineStatus();
+});
+
+if ($('pwaInstallBtn')) {
+  $('pwaInstallBtn').addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    $('pwaInstallBtn').hidden = true;
+    if (outcome === 'accepted') toast('앱 설치가 진행됩니다!');
+  });
+}
+
+if ($('pwaRecacheBtn')) {
+  $('pwaRecacheBtn').addEventListener('click', async () => {
+    if (!('serviceWorker' in navigator)) {
+      toast('이 브라우저는 오프라인 캐시를 지원하지 않습니다.');
+      return;
+    }
+    const reg = await navigator.serviceWorker.ready;
+    const worker = reg.active || reg.waiting || reg.installing;
+    if (worker) {
+      setPwaStatus(false, '도표 17종 포함 오프라인 재저장 중…');
+      worker.postMessage({ type: 'PRECACHE_ALL' });
+    } else {
+      await refreshOfflineStatus();
+    }
+  });
+}
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', async ev => {
+    if (ev.data && ev.data.type === 'PRECACHE_DONE') {
+      await refreshOfflineStatus();
+      toast('✈ 비행기 오프라인 저장 완료! (본체 + 도표 17종)');
+    } else if (ev.data && ev.data.type === 'PRECACHE_ERROR') {
+      toast('오프라인 저장 중 오류가 발생했습니다. 온라인에서 다시 시도해 주세요.');
+    }
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const reg = await navigator.serviceWorker.register('./sw.js', { scope: './' });
+      const checkReady = async () => {
+        await refreshOfflineStatus();
+      };
+      if (reg.installing) {
+        reg.installing.addEventListener('statechange', e => {
+          if (e.target.state === 'activated') checkReady();
+        });
+      }
+      await navigator.serviceWorker.ready;
+      await checkReady();
+    } catch (err) {
+      setPwaStatus(false, '오프라인 기능 초기화 실패 (HTTPS 환경 필요)');
+    }
+  });
+} else {
+  if ($('pwaBar')) $('pwaBar').hidden = true;
+}
 
 /* Initial Boot */
 $('storageWarning').hidden = storageOK;
