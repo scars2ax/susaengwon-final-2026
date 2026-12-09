@@ -387,9 +387,156 @@ progress{width:100%;height:7px;accent-color:#53c79e;margin:7px 0;border-radius:9
   background:var(--surface);
 }
 table{border-collapse:collapse;width:100%;min-width:520px;margin:0;font-size:13.5px}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:break-word}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:anywhere;word-break:keep-all}
 th{background:var(--surface-2);color:var(--accent-ink);font-weight:750}
 tr:last-child td{border-bottom:0}
+
+/* Prominent Exam Quick-Launch Hub (Above the Fold!) */
+.quick-hub{
+  margin:14px 0 4px;
+  padding:14px;
+  border-radius:15px;
+  background:var(--surface);
+  border:1.5px solid var(--accent);
+  box-shadow:var(--shadow);
+}
+.quick-hub-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 8px;
+  margin-bottom:10px;
+}
+.quick-hub-title{
+  font-size:14.5px;
+  font-weight:850;
+  color:var(--accent-ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+}
+.quick-hub-sub{font-size:11.5px;color:var(--muted);font-weight:600}
+.quick-exam-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px;
+}
+.quick-exam-btn{
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:space-between;
+  text-align:left;
+  padding:11px 12px;
+  min-height:74px;
+  border-radius:12px;
+  border:1.5px solid var(--line-strong);
+  background:var(--surface-2);
+  color:var(--ink);
+  gap:4px;
+  width:100%;
+}
+.quick-exam-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.quick-exam-btn.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+[data-theme="dark"] .quick-exam-btn.active{color:#06231a}
+.quick-exam-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  gap:4px;
+}
+.quick-exam-name{font-size:14px;font-weight:850}
+.quick-exam-pill{
+  font-size:10.5px;
+  font-weight:800;
+  padding:2px 6px;
+  border-radius:999px;
+  background:var(--surface);
+  color:var(--accent-ink);
+  font-variant-numeric:tabular-nums;
+}
+.quick-exam-btn.active .quick-exam-pill{background:rgba(255,255,255,.22);color:inherit}
+.quick-exam-desc{font-size:11.5px;opacity:.82;font-weight:600;line-height:1.3}
+.quick-study-row{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-top:8px;
+}
+.quick-study-btn{
+  min-height:38px;
+  padding:6px 8px;
+  font-size:12px;
+  border-radius:10px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  color:var(--ink-2);
+  width:100%;
+}
+.quick-study-btn.active{
+  background:var(--accent-soft);
+  border-color:var(--accent);
+  color:var(--accent-ink);
+}
+
+/* Exam Set Switcher & Question Jump Grid */
+.exam-switcher{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:7px;
+  margin-bottom:12px;
+}
+.exam-switcher button{
+  min-height:42px;
+  padding:8px 6px;
+  font-size:13px;
+  font-weight:750;
+  border-radius:11px;
+  background:var(--surface);
+  border:1.5px solid var(--line-strong);
+  width:100%;
+}
+.exam-switcher button.active{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:#fff;
+}
+[data-theme="dark"] .exam-switcher button.active{color:#06231a}
+.q-jump-wrap{
+  padding:11px 12px;
+  border-radius:12px;
+  background:var(--surface);
+  border:1px solid var(--line);
+  margin-bottom:14px;
+}
+.q-jump-label{font-size:11.5px;font-weight:750;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.q-jump-grid{
+  display:grid;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:5px;
+}
+.q-jump-btn{
+  min-height:34px;
+  padding:4px 2px;
+  font-size:12px;
+  font-weight:750;
+  border-radius:8px;
+  border:1px solid var(--line-strong);
+  background:var(--surface-2);
+  color:var(--ink-2);
+  font-variant-numeric:tabular-nums;
+  width:100%;
+}
+.q-jump-btn.is-wr{border-style:dashed}
+.q-jump-btn.st-ans{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.q-jump-btn.st-right{border-color:var(--right-border);background:var(--right-bg);color:var(--right-ink)}
+.q-jump-btn.st-wrong{border-color:var(--wrong-border);background:var(--wrong-bg);color:var(--wrong-ink)}
 
 /* Lecture Figures + Lightbox trigger */
 .fig-grid{
@@ -828,44 +975,49 @@ tr:last-child td{border-bottom:0}
   .mobile-header{
     display:flex;
     align-items:center;
-    gap:6px;
+    gap:5px;
     position:sticky;
     top:0;
     z-index:30;
     background:var(--sidebar-bg);
     color:var(--sidebar-ink);
-    padding:max(8px,env(safe-area-inset-top)) 12px 8px;
+    padding:max(8px,env(safe-area-inset-top)) 10px 8px;
     border-bottom:1px solid var(--sidebar-line);
     box-shadow:0 2px 10px rgba(0,0,0,.15);
+    max-width:100%;
+    overflow:hidden;
   }
   .mob-brand{
-    font-size:15.5px;
+    font-size:14.5px;
     font-weight:850;
     letter-spacing:-.5px;
     margin-right:auto;
     white-space:nowrap;
     display:flex;
     align-items:center;
-    gap:6px;
+    gap:5px;
+    min-width:0;
   }
   .mob-brand span{
-    font-size:10.5px;
+    font-size:10px;
     font-weight:700;
-    padding:2px 6px;
+    padding:2px 5px;
     border-radius:6px;
     background:rgba(255,255,255,.12);
     color:var(--sidebar-muted);
   }
+  @media(max-width:420px){.mob-brand span{display:none}}
   .mob-chip{
     background:rgba(255,255,255,.1);
     border:1px solid var(--sidebar-line);
     color:#fff;
     border-radius:999px;
     min-height:34px;
-    padding:4px 10px;
-    font-size:12px;
+    padding:4px 8px;
+    font-size:11.5px;
     font-weight:700;
     white-space:nowrap;
+    flex-shrink:0;
   }
   .mob-chip:hover{background:rgba(255,255,255,.18);border-color:#6bc8a6}
   .mob-chip.on{background:#2d7d63;border-color:#66dfb5;color:#fff}
@@ -878,25 +1030,108 @@ tr:last-child td{border-bottom:0}
   }
 
   .main{
-    padding:16px 14px calc(86px + env(safe-area-inset-bottom));
+    padding:12px 12px calc(86px + env(safe-area-inset-bottom));
   }
-  .hero h1{font-size:24px;margin:5px 0 8px}
-  .hero p{font-size:13.5px}
-  .notice{font-size:12.5px;gap:5px 12px;padding:10px 12px;margin:12px 0 6px}
+  .hero.hero-compact .hero-full-only{display:none}
+  .hero.hero-compact{margin-bottom:8px}
+  .hero h1{font-size:22px;margin:4px 0 6px}
+  .hero p{font-size:13px;line-height:1.58}
+  .notice{font-size:12px;gap:4px 10px;padding:9px 11px;margin:10px 0 6px}
+  .quick-hub{padding:11px;margin:10px 0 4px}
+  .quick-exam-grid{grid-template-columns:1fr;gap:7px}
+  .quick-exam-btn{min-height:54px;padding:10px 12px;flex-direction:row;align-items:center;gap:10px}
+  .quick-exam-top{width:auto;flex:1;justify-content:flex-start;gap:8px;flex-wrap:wrap}
+  .quick-exam-desc{font-size:11.5px;white-space:nowrap}
+  .quick-study-row{gap:6px}
+  .quick-study-btn{font-size:11.5px;padding:6px 4px;min-height:36px}
+  .q-jump-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .q-jump-btn{min-height:32px;font-size:11.5px}
+
+  /* ZERO horizontal scroll tables on mobile: 2-col fits naturally, 3+ col converts to vertical stacked row cards! */
+  .table-wrap{
+    overflow-x:visible;
+    border:0;
+    background:transparent;
+    margin:12px 0;
+  }
+  table.mob-2col{
+    min-width:0;
+    width:100%;
+    table-layout:fixed;
+    font-size:13px;
+    border:1px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--surface);
+  }
+  table.mob-2col th:first-child,table.mob-2col td:first-child{width:34%;font-weight:700}
+  table.mob-2col th,table.mob-2col td{padding:8px 9px}
+
+  table.mob-stack{
+    display:block;
+    min-width:0;
+    width:100%;
+    border:0;
+    background:transparent;
+    font-size:13px;
+  }
+  table.mob-stack thead{display:none}
+  table.mob-stack tbody{display:grid;gap:9px}
+  table.mob-stack tr{
+    display:block;
+    border:1px solid var(--line);
+    border-radius:11px;
+    overflow:hidden;
+    background:var(--surface);
+    box-shadow:0 1px 4px rgba(0,0,0,.04);
+  }
+  table.mob-stack td{
+    display:grid;
+    grid-template-columns:minmax(84px,34%) minmax(0,1fr);
+    gap:4px 10px;
+    padding:8px 11px;
+    border-bottom:1px solid var(--line);
+    text-align:left;
+    font-size:13px;
+    line-height:1.52;
+  }
+  table.mob-stack td:last-child{border-bottom:0}
+  table.mob-stack td::before{
+    content:attr(data-label);
+    font-weight:750;
+    font-size:12px;
+    color:var(--muted);
+    overflow-wrap:anywhere;
+  }
+  table.mob-stack td.mob-row-head{
+    display:block;
+    background:var(--surface-2);
+    color:var(--accent-ink);
+    font-weight:800;
+    font-size:13.5px;
+    padding:8px 11px;
+    border-bottom:1px solid var(--line);
+  }
+  table.mob-stack td.mob-row-head::before{
+    content:attr(data-label) " · ";
+    font-size:11px;
+    font-weight:700;
+    color:var(--muted);
+  }
   .toolbar{
-    top:51px;
+    top:50px;
     gap:7px;
     padding:8px 0 10px;
   }
   .toolbar input[type="search"]{flex:1 1 100%;font-size:14px}
   .toolbar select{flex:1 1 calc(50% - 4px);min-width:0;font-size:13px;padding:8px 8px}
   .print-button{display:none}
-  .card{padding:16px 15px;border-radius:14px;margin-bottom:13px}
-  .card h3{font-size:17.5px}
-  .note-body{font-size:14.5px}
+  .card{padding:15px 14px;border-radius:14px;margin-bottom:13px}
+  .card h3{font-size:17px}
+  .note-body{font-size:14.2px}
   .question .prompt{font-size:15.5px}
-  .choice{padding:11px 12px;font-size:14px;min-height:48px}
-  .exam-tools{padding:12px;gap:8px}
+  .choice{padding:11px 11px;font-size:14px;min-height:48px}
+  .exam-tools{padding:11px;gap:7px}
   .exam-stats{flex-basis:100%;margin-left:0}
   .q-actions button{flex:1 1 auto}
   .q-actions .ko-toggle-btn{margin-left:0}
@@ -915,9 +1150,9 @@ tr:last-child td{border-bottom:0}
     bottom:0;
     z-index:40;
     background:var(--surface);
-    border-top:1px solid var(--line);
+    border-top:1.5px solid var(--line);
     padding:5px 4px calc(6px + env(safe-area-inset-bottom));
-    box-shadow:0 -4px 18px rgba(0,0,0,.09);
+    box-shadow:0 -4px 18px rgba(0,0,0,.1);
   }
   .bottom-nav button{
     flex-direction:column;
@@ -929,15 +1164,16 @@ tr:last-child td{border-bottom:0}
     min-height:50px;
     border-radius:10px;
     font-size:10.5px;
-    font-weight:700;
+    font-weight:750;
     position:relative;
   }
   .bottom-nav button:hover{background:transparent}
   .bottom-nav button.active{
-    color:var(--accent);
-    background:var(--accent-soft);
+    color:#fff;
+    background:var(--accent);
   }
-  .bottom-nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  [data-theme="dark"] .bottom-nav button.active{color:#06231a}
+  .bottom-nav svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round}
 }
 
 @media print{
@@ -1000,16 +1236,42 @@ tr:last-child td{border-bottom:0}
   <!-- Main Area -->
   <main class="main" id="top">
     <div class="print-header">수생원 기말고사 대비 — Week 6–12 (12/10 13:30)</div>
-    <header class="hero">
-      <div class="eyebrow">NE 7614 · WEEK 6–12 FINAL PREP</div>
-      <h1>수생원 기말고사 완벽 대비</h1>
-      <p>압축 요약과 슬라이드 도표로 핵심을 빠르게 정리하고, 영어 모의고사 A·B·C(문항별 즉시 채점 + A~D 선지 해설 + 한영 번역 토글)로 실전 감각을 완성하세요.</p>
-      <div class="notice">
-        <span><strong>12월 10일(목) 13:30</strong> · Classroom</span>
-        <span>범위 <strong>Week 6–12 (10/15 강의 ~ 마지막 강의자료)</strong></span>
-        <span>형식 <strong>전 문항 영어 · 객관식 10 + 단답·서술형 3 (총 13문항)</strong></span>
+    <header class="hero" id="mainHero">
+      <div class="hero-full-only">
+        <div class="eyebrow">NE 7614 · WEEK 6–12 FINAL PREP</div>
+        <h1>수생원 기말고사 완벽 대비</h1>
+        <p>압축 요약과 슬라이드 도표로 핵심을 빠르게 정리하고, 영어 모의고사 A·B·C(문항별 즉시 채점 + A~D 선지 해설 + 한영 번역 토글)로 실전 감각을 완성하세요.</p>
+        <div class="notice">
+          <span><strong>12월 10일(목) 13:30</strong> · Classroom</span>
+          <span>범위 <strong>Week 6–12 (10/15 강의 ~ 마지막 강의자료)</strong></span>
+          <span>형식 <strong>전 문항 영어 · 객관식 10 + 단답·서술형 3 (총 13문항)</strong></span>
+        </div>
+        <div class="quick-hub" aria-label="예상문제 바로가기">
+          <div class="quick-hub-head">
+            <span class="quick-hub-title">📝 예상문제 바로 풀기</span>
+            <span class="quick-hub-sub">총 39문항 · 즉시 채점 · 한글 번역</span>
+          </div>
+          <div class="quick-exam-grid">
+            <button type="button" class="quick-exam-btn" data-tab="examA">
+              <div class="quick-exam-top"><span class="quick-exam-name">모의고사 A</span><span class="quick-exam-pill" id="hubPill-examA">10+3</span></div>
+              <span class="quick-exam-desc">실전 핵심·메커니즘</span>
+            </button>
+            <button type="button" class="quick-exam-btn" data-tab="examB">
+              <div class="quick-exam-top"><span class="quick-exam-name">모의고사 B</span><span class="quick-exam-pill" id="hubPill-examB">10+3</span></div>
+              <span class="quick-exam-desc">심화·비교·계산</span>
+            </button>
+            <button type="button" class="quick-exam-btn" data-tab="examC">
+              <div class="quick-exam-top"><span class="quick-exam-name">모의고사 C</span><span class="quick-exam-pill" id="hubPill-examC">10+3</span></div>
+              <span class="quick-exam-desc">고난도 함정·종합</span>
+            </button>
+          </div>
+          <div class="quick-study-row">
+            <button type="button" class="quick-study-btn active" data-tab="summary">📖 압축 요약</button>
+            <button type="button" class="quick-study-btn" data-tab="glossary">🔤 용어 사전</button>
+            <button type="button" class="quick-study-btn" data-tab="last">⚡ 10분컷</button>
+          </div>
+        </div>
       </div>
-      <div class="small">★★★ 필수 · ★★ 보완 · ★ 여유 시 — 강의 슬라이드 비중과 출제 가능성 기준 우선순위입니다.</div>
     </header>
 
     <div id="storageWarning" class="storage-warning" hidden>브라우저 저장소(localStorage)를 사용할 수 없습니다. 풀이는 정상 동작하지만 페이지를 닫으면 기록이 초기화될 수 있습니다.</div>
@@ -1053,15 +1315,15 @@ tr:last-child td{border-bottom:0}
   </button>
   <button type="button" data-tab="examA">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 16l3-8 3 8M10 13.5h4"/></svg>
-    <span>모의A</span>
+    <span>문제A</span>
   </button>
   <button type="button" data-tab="examB">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9.5 8h3.5a2 2 0 0 1 0 4H9.5m0 0h4a2 2 0 0 1 0 4H9.5V8z"/></svg>
-    <span>모의B</span>
+    <span>문제B</span>
   </button>
   <button type="button" data-tab="examC">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M15 9.5a3.5 3.5 0 1 0 0 5"/></svg>
-    <span>모의C</span>
+    <span>문제C</span>
   </button>
   <button type="button" data-tab="last">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
@@ -1245,15 +1507,18 @@ function updateProgressAndPills() {
   for (const s of ['A', 'B', 'C']) {
     const mcs = DATA.questions.filter(q => q.set === s && q.type === 'mc');
     const pill = $('navPill-exam' + s);
-    if (!pill) continue;
+    const hubPill = $('hubPill-exam' + s);
+    let text = `${mcs.length}+3`;
     const checkedAny = state.graded[s] || mcs.some(q => state.checkedQ[q.id]);
     if (checkedAny) {
       const right = mcs.filter(q => isCheckedMC(q) && state.answers[q.id] === q.correct).length;
-      pill.textContent = `${right}/${mcs.length}`;
+      text = `${right}/${mcs.length}`;
     } else {
       const done = mcs.filter(answered).length;
-      pill.textContent = done ? `${done}/${mcs.length}` : `${mcs.length}+3`;
+      text = done ? `${done}/${mcs.length}` : `${mcs.length}+3`;
     }
+    if (pill) pill.textContent = text;
+    if (hubPill) hubPill.textContent = text;
   }
 }
 
@@ -1344,10 +1609,29 @@ function examView(set) {
     if (filter === 'wrong') return isWrongOrNeedsWork(q);
     return true;
   });
-  const setLabel = set === 'A' ? '기본·핵심 확인' : set === 'B' ? '응용·비교 실전' : '고난도 심화·함정 종합';
+  const setLabel = set === 'A' ? '실전 핵심·메커니즘' : set === 'B' ? '심화·비교·계산' : '고난도 함정·종합';
+  const jumpButtons = all.map(q => {
+    let st = '';
+    if (q.type === 'mc' && isCheckedMC(q)) {
+      st = !answered(q) ? '' : (state.answers[q.id] === q.correct ? 'st-right' : 'st-wrong');
+    } else if (answered(q)) {
+      st = 'st-ans';
+    }
+    const cls = ['q-jump-btn', q.type !== 'mc' ? 'is-wr' : '', st].filter(Boolean).join(' ');
+    return `<button type="button" class="${cls}" data-jump-q="${esc(q.id)}" title="${esc(q.id)} 이동">${q.type === 'mc' ? q.number : '서' + (q.number - 10)}</button>`;
+  }).join('');
 
-  return `<div class="section-heading"><h2>모의고사 ${set}회</h2><small>${setLabel} · 객관식 ${mcs.length} + 서술형 ${wrs.length}</small></div>
-    <p class="section-intro">각 문항에서 선지를 고르고 <strong>정답 확인</strong>을 누르면 즉시 정오답과 A~D 선택지별 상세 해설이 펼쳐집니다. 영어 지문이 헷갈릴 때는 <strong>한글 번역</strong> 버튼(또는 상단 전체 번역 토글)을 활용하세요.</p>
+  return `<div class="exam-switcher" role="group" aria-label="모의고사 회차 전환">
+      <button type="button" class="${set === 'A' ? 'active' : ''}" data-tab="examA">모의고사 A</button>
+      <button type="button" class="${set === 'B' ? 'active' : ''}" data-tab="examB">모의고사 B</button>
+      <button type="button" class="${set === 'C' ? 'active' : ''}" data-tab="examC">모의고사 C</button>
+    </div>
+    <div class="section-heading"><h2>예상문제 · 모의고사 ${set}회</h2><small>${setLabel} · 객관식 ${mcs.length} + 서술형 ${wrs.length}</small></div>
+    <p class="section-intro">선지를 고르고 <strong>정답 확인</strong>을 누르면 정오답과 A~D 선지별 해설이 바로 열립니다. 상단 <strong>한글 ON</strong> 또는 문항별 <strong>한국어 번역</strong> 버튼으로 번역을 켜고 끌 수 있습니다.</p>
+    <div class="q-jump-wrap">
+      <div class="q-jump-label"><span>문항 바로가기 (1–10 객관식 · 서1–3 서술형)</span><span class="small">탭해서 이동</span></div>
+      <div class="q-jump-grid">${jumpButtons}</div>
+    </div>
     <div class="exam-tools">
       <button type="button" class="primary" data-grade="${set}">전체 채점 (${mcs.length}문항)</button>
       <div class="filter-pills" role="group" aria-label="문항 필터">
@@ -1498,6 +1782,17 @@ function lastView() {
     <div class="last-grid">${cards || '<div class="empty">등록된 최종 체크 항목이 없습니다.</div>'}</div>`;
 }
 
+function updateJumpBtn(q) {
+  const jb = document.querySelector(`[data-jump-q="${q.id}"]`);
+  if (!jb) return;
+  jb.classList.remove('st-ans', 'st-right', 'st-wrong');
+  if (q.type === 'mc' && isCheckedMC(q)) {
+    if (answered(q)) jb.classList.add(state.answers[q.id] === q.correct ? 'st-right' : 'st-wrong');
+  } else if (answered(q)) {
+    jb.classList.add('st-ans');
+  }
+}
+
 function rerenderQuestionCard(qid) {
   const q = DATA.questions.find(x => x.id === qid);
   const old = $('q-' + qid);
@@ -1507,6 +1802,7 @@ function rerenderQuestionCard(qid) {
   old.replaceWith(wrap.firstElementChild);
   const scoreEl = $('score-' + q.set);
   if (scoreEl) scoreEl.textContent = examScoreText(q.set);
+  updateJumpBtn(q);
   updateProgressAndPills();
 }
 
@@ -1516,6 +1812,8 @@ function render() {
     b.classList.toggle('active', active);
     b.setAttribute('aria-current', active ? 'page' : 'false');
   });
+  const hero = $('mainHero');
+  if (hero) hero.classList.toggle('hero-compact', state.tab.startsWith('exam'));
   $('studyToolbar').hidden = !['summary', 'glossary'].includes(state.tab);
 
   let html = '';
@@ -1526,13 +1824,27 @@ function render() {
 
   $('content').innerHTML = html;
 
-  // Wrap tables safely for horizontal scrolling on mobile
+  // Transform tables for ZERO horizontal scroll on mobile: 2-col fits naturally, 3+ col stacks into vertical cards
   document.querySelectorAll('.note-body table').forEach(t => {
-    if (t.parentElement && t.parentElement.classList.contains('table-wrap')) return;
-    const w = document.createElement('div');
-    w.className = 'table-wrap';
-    t.parentNode.insertBefore(w, t);
-    w.appendChild(t);
+    const headers = Array.from(t.querySelectorAll('thead th')).map(th => th.textContent.trim());
+    const colCount = headers.length || (t.querySelector('tr') ? t.querySelector('tr').children.length : 0);
+    if (colCount >= 3 && headers.length) {
+      t.classList.add('mob-stack');
+      t.querySelectorAll('tbody tr').forEach(tr => {
+        Array.from(tr.children).forEach((td, idx) => {
+          td.setAttribute('data-label', headers[idx] || '');
+          if (idx === 0) td.classList.add('mob-row-head');
+        });
+      });
+    } else if (colCount > 0) {
+      t.classList.add('mob-2col');
+    }
+    if (!t.parentElement || !t.parentElement.classList.contains('table-wrap')) {
+      const w = document.createElement('div');
+      w.className = 'table-wrap';
+      t.parentNode.insertBefore(w, t);
+      w.appendChild(t);
+    }
   });
 
   updateProgressAndPills();
@@ -1614,6 +1926,26 @@ document.addEventListener('click', e => {
     save();
     render();
     window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+
+  if (b.dataset.jumpQ) {
+    const qid = b.dataset.jumpQ;
+    const target = $('q-' + qid);
+    if (target) {
+      const y = target.getBoundingClientRect().top + window.scrollY - 64;
+      window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    } else {
+      const set = state.tab.slice(-1);
+      state.reviews[set] = 'all';
+      save();
+      render();
+      const t2 = $('q-' + qid);
+      if (t2) {
+        const y = t2.getBoundingClientRect().top + window.scrollY - 64;
+        window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+      }
+    }
     return;
   }
 
@@ -1752,6 +2084,7 @@ document.addEventListener('input', e => {
     if (q) {
       const scoreEl = $('score-' + q.set);
       if (scoreEl) scoreEl.textContent = examScoreText(q.set);
+      updateJumpBtn(q);
     }
   }
 });
