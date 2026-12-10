@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#12342b" id="themeColorMeta">
+<title>수생원 기말 · 30분 실전 모의고사 (난이도 조정판)</title>
+<style>
+:root{
+  --bg:#f4f7f5;--surface:#fff;--surface-2:#edf3ef;--ink:#142731;--ink-2:#2c424f;--muted:#586e7a;
+  --line:#d5e1db;--line-strong:#b2c6bc;--accent:#145c49;--accent-soft:#e5f4ed;--accent-ink:#0f4a3a;
+  --top-bg:#12342b;--top-ink:#eef7f3;--top-line:#2b5547;
+  --right-bg:#e3f5e8;--right-border:#36915a;--right-ink:#14582e;
+  --wrong-bg:#fdebe8;--wrong-border:#d4584c;--wrong-ink:#982419;
+  --ko-bg:#f2f6fc;--ko-border:#4a7cb8;--ko-ink:#1d3b5e;
+  --en-bg:#eef8f4;--en-border:#1a7a60;--en-ink:#104435;
+  --shadow:0 2px 10px rgba(14,44,35,.06);
+}
+[data-theme="dark"]{
+  --bg:#0d1513;--surface:#14211e;--surface-2:#1b2c28;--ink:#e7f1ed;--ink-2:#c7dcd3;--muted:#8fa99e;
+  --line:#253a34;--line-strong:#36544c;--accent:#3ec295;--accent-soft:#17362c;--accent-ink:#7de8c2;
+  --top-bg:#0a1210;--top-ink:#e7f4ee;--top-line:#1e332c;
+  --right-bg:#133121;--right-border:#3fb571;--right-ink:#7be7a5;
+  --wrong-bg:#3a1919;--wrong-border:#e3655b;--wrong-ink:#ff9f96;
+  --ko-bg:#162333;--ko-border:#5894dc;--ko-ink:#bfd9f8;
+  --en-bg:#132b24;--en-border:#38b58b;--en-ink:#b7eedb;
+  --shadow:0 2px 12px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;max-width:100%;overflow-x:clip;background:var(--bg);color:var(--ink);font:15px/1.68 -apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',system-ui,sans-serif}
+button,textarea{font:inherit;color:inherit;touch-action:manipulation}
+button{cursor:pointer;border:1px solid var(--line-strong);background:var(--surface);border-radius:10px;padding:8px 12px;font-weight:700;font-size:13px;min-height:40px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
+button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+[data-theme="dark"] button.primary{color:#06231a}
+button.pill-on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.topbar{position:sticky;top:0;z-index:30;background:var(--top-bg);color:var(--top-ink);padding:max(8px,env(safe-area-inset-top)) 10px 8px;display:flex;align-items:center;gap:5px;border-bottom:1px solid var(--top-line);box-shadow:0 2px 10px rgba(0,0,0,.15)}
+.brand{font-size:14px;font-weight:850;margin-right:auto;white-space:nowrap}
+.chip{background:rgba(255,255,255,.1);border:1px solid var(--top-line);color:#fff;border-radius:999px;min-height:34px;padding:4px 9px;font-size:11.5px;font-weight:750;white-space:nowrap}
+.chip.on{background:#2d7d63;border-color:#66dfb5}
+.chip.run{background:#b45309;border-color:#f59e0b}
+.wrap{max-width:760px;margin:0 auto;padding:14px 12px 56px}
+.hero{background:var(--surface);border:1.5px solid var(--accent);border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.hero h1{font-size:19px;margin:0;letter-spacing:-.5px}
+.hero p{margin:4px 0 0;font-size:13px;color:var(--muted)}
+.back-link{font-size:12px;font-weight:750;color:var(--accent);text-decoration:none;padding:4px 8px;border-radius:8px;background:var(--accent-soft)}
+.tools{display:flex;gap:7px;flex-wrap:wrap;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:10px 12px;margin-bottom:12px}
+.score{font-size:13px;font-weight:800;color:var(--accent-ink);margin-right:auto}
+.jump-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:9px;margin-bottom:12px}
+.jbtn{min-height:33px;padding:4px 2px;font-size:12px;font-weight:750;border-radius:8px;background:var(--surface-2);color:var(--ink-2);border:1px solid var(--line-strong)}
+.jbtn.wr{border-style:dashed}
+.jbtn.ans{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.jbtn.ok{background:var(--right-bg);border-color:var(--right-border);color:var(--right-ink)}
+.jbtn.no{background:var(--wrong-bg);border-color:var(--wrong-border);color:var(--wrong-ink)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:11.5px;margin-bottom:8px}
+.badge{padding:2px 8px;border-radius:7px;font-weight:800;background:var(--surface-2);color:var(--ink-2)}
+.badge-easy{background:var(--accent-soft);color:var(--accent-ink)}
+.src{color:var(--muted);margin-left:auto}
+.res{padding:2px 8px;border-radius:7px;font-weight:800}
+.res.ok{background:var(--right-bg);color:var(--right-ink)}
+.res.no{background:var(--wrong-bg);color:var(--wrong-ink)}
+.prompt{font-size:15.5px;font-weight:700;line-height:1.58;margin:6px 0 10px}
+.ko-box{background:var(--ko-bg);border-left:3.5px solid var(--ko-border);color:var(--ko-ink);padding:9px 12px;border-radius:9px;font-size:13.5px;margin:0 0 10px;line-height:1.6}
+.choices{display:grid;gap:8px;margin:8px 0 12px}
+.choice{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;min-height:48px;border:1.5px solid var(--line);border-radius:11px;cursor:pointer;background:var(--surface);font-size:14px}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.cl{flex:0 0 26px;width:26px;height:26px;border-radius:7px;background:var(--surface-2);color:var(--ink-2);font-weight:800;font-size:12.5px;display:grid;place-items:center;margin-top:1px}
+.ct{flex:1;min-width:0;line-height:1.52;overflow-wrap:anywhere}
+.cko{display:block;margin-top:5px;padding-top:4px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--ko-ink)}
+.choice.sel{border-color:var(--accent);background:var(--accent-soft)}
+.choice.sel .cl{background:var(--accent);color:#fff}
+[data-theme="dark"] .choice.sel .cl{color:#06231a}
+.choice.cor{border-color:var(--right-border)!important;background:var(--right-bg)!important}
+.choice.cor .cl{background:var(--right-border)!important;color:#fff!important}
+.choice.wrg{border-color:var(--wrong-border)!important;background:var(--wrong-bg)!important}
+.choice.wrg .cl{background:var(--wrong-border)!important;color:#fff!important}
+.acts{display:flex;gap:7px;flex-wrap:wrap}
+.acts button{flex:1 1 auto}
+textarea{width:100%;min-height:115px;padding:11px 12px;border:1.5px solid var(--line-strong);border-radius:11px;background:var(--surface);font-size:14px;line-height:1.58;margin-bottom:10px;resize:vertical}
+.ans-box{margin-top:12px;padding-top:12px;border-top:1.5px solid var(--line);font-size:13.8px}
+.ans-box h4{font-size:13px;color:var(--accent-ink);margin:10px 0 6px}
+.ans-box h4:first-child{margin-top:0}
+.exp-list{display:grid;gap:7px;margin-top:6px}
+.exp-item{padding:9px 11px;border-radius:9px;border:1px solid var(--line);background:var(--surface-2);font-size:13px;line-height:1.55}
+.exp-item.ok{border-color:var(--right-border);background:var(--right-bg);color:var(--right-ink)}
+.exp-item.no{border-color:var(--wrong-border);background:var(--wrong-bg);color:var(--wrong-ink)}
+.model{border-left:3.5px solid var(--en-border);background:var(--en-bg);color:var(--en-ink);padding:11px 13px;border-radius:0 9px 9px 0;font-size:14px;line-height:1.68}
+.kw-box{margin-top:8px;padding:9px 11px;border-radius:9px;background:var(--surface-2);font-size:13px;color:var(--ink-2)}
+.chk-list{display:grid;gap:6px;margin-top:7px}
+.chk{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:8px;background:var(--surface-2);font-size:13px;cursor:pointer}
+.chk input{accent-color:var(--accent);width:18px;height:18px;margin-top:2px;flex-shrink:0}
+.cheat{background:var(--surface);border:1.5px solid var(--line-strong);border-radius:14px;padding:14px;margin-top:16px}
+.cheat h2{font-size:17px;margin:0 0 10px;color:var(--accent-ink)}
+.cheat-list{display:grid;gap:7px}
+.cheat-row{padding:8px 10px;border-radius:9px;background:var(--surface-2);font-size:13px;line-height:1.52}
+.cheat-row b{color:var(--accent-ink)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#12342b;color:#fff;padding:9px 16px;border-radius:10px;font-size:13px;font-weight:700;z-index:50;max-width:calc(100vw - 24px);text-align:center}
+.hidden,[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">⚡ 30분 실전판</div>
+  <button type="button" class="chip" id="koAllBtn">한글 OFF</button>
+  <button type="button" class="chip" id="timerBtn">⏱ <span id="timerVal">30:00</span></button>
+  <button type="button" class="chip" id="timerReset" aria-label="타이머 초기화">↺</button>
+  <button type="button" class="chip" id="themeBtn" aria-label="다크모드">🌙</button>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-top">
+      <h1>직전 30분 · 기본~표준 실전 모의고사</h1>
+      <a class="back-link" href="./index.html">← 전체 요약·고난도</a>
+    </div>
+    <p>공지 동일 형식(<strong>영어 객관식 10 + 단답·서술형 3</strong>)으로 문장을 짧고 명쾌하게 낮춘 1회 완성 세트입니다. 객관식 15분 + 서술형 10분 + 하단 직전 숫자표 5분으로 딱 30분에 끝내세요.</p>
+  </section>
+
+  <div class="jump-grid" id="jumpGrid"></div>
+
+  <div class="tools">
+    <span class="score" id="scoreText">객관식 0 / 10 응답</span>
+    <button type="button" class="primary" id="gradeAllBtn">전체 채점</button>
+    <button type="button" id="resetBtn">초기화</button>
+  </div>
+
+  <div id="qList"></div>
+
+  <section class="cheat">
+    <h2>⚡ 입실 직전 3분 필수 숫자·짝꿍 암기표</h2>
+    <div class="cheat-list">
+      <div class="cheat-row"><b>TRISO 4층(안→밖):</b> Kernel(UO₂/UCO) → <b>Buffer</b>(~100 µm, 가스·팽윤 수용) → <b>IPyC</b>(~40 µm, HCl 보호·증착면) → <b>SiC</b>(~35 µm, 주 구조·금속 FP 차단) → <b>OPyC</b>(~40 µm, SiC 취급 보호·매트릭스 결합)</div>
+      <div class="cheat-row"><b>TRISO 온도 & 연소도:</b> 출구 <b>700–950 °C</b> · 정상 최고 ≤<b>1,250 °C</b> · 사고 한계 ~<b>1,600 °C</b> · 파손 증가 ≥<b>1,800 °C</b> (LWR LOCA 1,204 °C) / 연소도: UO₂ ~<b>11% FIMA</b>(CO 부식) vs UCO ~<b>20% FIMA</b>(탄화물이 산소 포집)</div>
+      <div class="cheat-row"><b>FB-CVD 핵심:</b> 단일 연속공정 · Buffer(C₂H₂) / IPyC·OPyC(C₂H₂+C₃H₆) / SiC(<b>CH₃SiCl₃(MTS)+H₂ → SiC+3HCl</b>, 1,500–1,600 °C, 가장 느림, β-SiC ~3.2 g/cm³) · 결함 검사 <b>burn-leach</b> (HTR-PM free-U &lt;10⁻⁵)</div>
+      <div class="cheat-row"><b>노심 & 1차계통:</b> 저출력밀도 <b>3–6 W/cm³</b>(PWR ~100) · 강한 음의 온도계수 <b>~−7 pcm/K</b> · 하향 헬륨 유동 · <b>저온 He가 RPV 벽면을 먼저 타고 올라가</b> 강철 RPV ≤<b>371 °C</b> 유지 · Pebble bed(온라인 재장전, 측면 반사체 제어봉) vs Prismatic(정지 배치 재장전, 노심 내 제어봉)</div>
+      <div class="cheat-row"><b>동력변환 & 공정열:</b> He Brayton이 <b>~700 °C 이상</b>에서 Rankine 효율 추월 · 그러나 상용 HTGR(Xe-100)은 <b>High TRL/인허가</b> 때문에 Steam Rankine(≤<b>565 °C</b>) 채택 · 800–900 °C(S–I, SMR)는 <b>IHX → 2차 He 루프</b> 필수</div>
+      <div class="cheat-row"><b>안전 & 4대 사고:</b> 5중 방호벽(Kernel→SiC→Graphite→He 압력경계→<b>저압+여과배기 건물</b>) · RCCS(RPV &lt;<b>500 °C</b> 유지) · <b>PLOFC</b>(DBE, 60–70 bar, 자연대류 유지) vs <b>DLOFC</b>(DBE, ~1 bar, 자연대류 소멸→최고온도 가장 높음, 전도+복사→RCCS) · <b>Air Ingress</b>(BDBE, 흑연 산화+열전달 저하) · <b>SGTR</b>(BDBE, 물 유입→반응도↑+H₂+감압 후 DLOFC+FP)</div>
+      <div class="cheat-row"><b>LMP 안전분류(LBE):</b> <b>AOO</b>(≥10⁻²/yr) · <b>DBE</b>(10⁻⁴–10⁻²/yr) · <b>BDBE</b>(5×10⁻⁷–10⁻⁴/yr) · <b>DBA</b>(DBE에서 도출, 빈도요건 없음, <b>오직 안전관련 SSC만 인정 + 보수적 가정</b>)</div>
+      <div class="cheat-row"><b>수소 생산 4대 경로:</b> <b>AWE/PEM</b>(&lt;100 °C, 전기, LWR 가능) · <b>SMR</b>(800–900 °C, 열, 연소 CO₂ 제거·공정 CO₂는 CCUS) · <b>SOEC</b>(700–900 °C, <b>열+전기</b>, 지르코니아 O²⁻, SOFC와 가역) · <b>IS 사이클</b>(<b>~850 °C 열만</b>, H₂SO₄ 분해 ~850 °C / HI 분해 ~450 °C / Bunsen ~120 °C, 강부식 과제)</div>
+    </div>
+  </section>
+</main>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+'use strict';
+const QUESTIONS = [
+  {
+    id:'Q1', n:1, type:'mc', topic:'W6 · TRISO 4층 역할', source:'W6 p.6, 10',
+    prompt:'Which coating layer in a modern TRISO fuel particle serves as the main structural layer and primary barrier against metallic (non-gaseous) fission products?',
+    prompt_ko:'현대 TRISO 핵연료 입자에서 주 구조층 역할을 하며 금속성(비기체) 핵분열생성물을 막는 1차 방벽은 어느 층인가?',
+    choices:[
+      'Porous carbon buffer layer (~100 µm)',
+      'Inner pyrolytic carbon (IPyC) layer (~40 µm)',
+      'Silicon carbide (SiC) layer (~35 µm)',
+      'Outer pyrolytic carbon (OPyC) layer (~40 µm)'
+    ],
+    choices_ko:[
+      '다공성 탄소 버퍼층 (~100 µm)',
+      '내부 열분해탄소(IPyC) 층 (~40 µm)',
+      '탄화규소(SiC) 층 (~35 µm)',
+      '외부 열분해탄소(OPyC) 층 (~40 µm)'
+    ],
+    correct:2,
+    explanation:'SiC(~35 µm)는 현대 TRISO의 주 구조층이자 Cs, Sr 같은 비기체·금속성 핵분열생성물을 차단하는 핵심 방벽입니다.',
+    ce:[
+      'Buffer(~100 µm, ~50% 밀도)는 핵분열가스·CO(g) 축적 공간 제공과 팽윤·핵분열 반동 흡수가 역할입니다.',
+      'IPyC(~40 µm)는 SiC 증착 중 염화물(HCl)로부터 연료핵 보호, SiC 증착면 제공, 기체 유지에 기여합니다.',
+      '정답! SiC(~35 µm)는 주 구조 강도를 제공하고 비기체(금속성) 핵분열생성물 방출을 막는 1차 방벽입니다.',
+      'OPyC(~40 µm)는 취급 중 SiC 보호, 흑연 매트릭스 결합면 제공, 기체 유지 기여가 역할입니다.'
+    ]
+  },
+  {
+    id:'Q2', n:2, type:'mc', topic:'W6 · UO₂ vs UCO 연료핵', source:'W6 p.11–12',
+    prompt:'Why can UCO TRISO fuel achieve higher burnup (~20% FIMA) than UO₂ TRISO fuel (~11% FIMA)?',
+    prompt_ko:'UCO TRISO 핵연료가 UO₂ TRISO(~11% FIMA)보다 더 높은 연소도(~20% FIMA)를 달성할 수 있는 이유는?',
+    choices:[
+      'Its carbide phase (UCₓ) getters excess oxygen, suppressing CO gas formation and SiC attack.',
+      'UCO eliminates all fission gas generation during irradiation.',
+      'UCO does not require a buffer layer or SiC coating.',
+      'UO₂ melts below the normal HTGR coolant outlet temperature of 750 °C.'
+    ],
+    choices_ko:[
+      '탄화물 상(UCₓ)이 잉여 산소를 포집하여 CO 가스 생성과 SiC 부식을 억제한다.',
+      'UCO는 중성자 조사 중 모든 핵분열가스 생성을 완전히 없앤다.',
+      'UCO는 버퍼층이나 SiC 피복층이 필요 없다.',
+      'UO₂는 정상 HTGR 출구온도인 750 °C 이하에서 녹는다.'
+    ],
+    correct:0,
+    explanation:'UO₂는 핵분열 시 남은 잉여 산소가 탄소와 반응해 CO 가스를 만들고 내부 압력 증가·SiC 부식을 일으켜 ~11% FIMA에 제한됩니다. UCO(UO₂+UCₓ)는 탄화물 상이 산소를 포집해 CO 생성을 억제합니다.',
+    ce:[
+      '정답! UCO의 탄화물 상이 잉여 산소를 포집(gettering)해 CO 가스 압력 상승, 커널 이동, SiC 부식을 줄여 ~20% FIMA까지 안정적입니다.',
+      'Xe, Kr 같은 핵분열 기체는 UCO에서도 생성되며, 줄어드는 것은 잉여 산소로 인한 CO 가스입니다.',
+      'UCO 역시 동일한 4층(Buffer–IPyC–SiC–OPyC) TRISO 피복을 사용합니다.',
+      'UO₂의 용융점은 매우 높으며(약 2,800 °C대), 연소도 제한 원인은 용융이 아니라 CO 생성입니다.'
+    ]
+  },
+  {
+    id:'Q3', n:3, type:'mc', topic:'W7 · FB-CVD 공정 조건', source:'W7 p.11–12',
+    prompt:'During the FB-CVD coating process of TRISO particles, why is the Inner PyC (IPyC) layer essential before depositing the SiC layer?',
+    prompt_ko:'TRISO 입자의 FB-CVD 코팅 공정에서 SiC 층을 증착하기 전에 내부 열분해탄소(IPyC) 층이 필수적인 이유는?',
+    choices:[
+      'To supply carbon atoms needed to melt the uranium kernel during sintering',
+      'To protect the fuel kernel from corrosive HCl gas released during CH₃SiCl₃ decomposition',
+      'To allow particles to be unloaded and washed between every coating layer',
+      'To lower the SiC deposition temperature below 800 °C'
+    ],
+    choices_ko:[
+      '소결 중 우라늄 연료핵을 녹이는 데 필요한 탄소 원자를 공급하기 위해',
+      'CH₃SiCl₃(MTS) 분해 시 발생하는 부식성 HCl 가스로부터 연료핵을 보호하기 위해',
+      '각 피복층 사이에 입자를 꺼내 세척할 수 있도록 하기 위해',
+      'SiC 증착 온도를 800 °C 이하로 낮추기 위해'
+    ],
+    correct:1,
+    explanation:'SiC는 CH₃SiCl₃(MTS) + H₂로 1,500–1,600 °C에서 증착되며 CH₃SiCl₃ → SiC + 3HCl 반응으로 부식성 HCl이 생깁니다. IPyC가 이를 막아 연료핵을 보호합니다.',
+    ce:[
+      '커널 소결은 Sol-Gel 단계(1,600–1,800 °C)에서 이미 끝나며 FB-CVD는 커널을 녹이지 않습니다.',
+      '정답! MTS 분해 부산물인 염화수소(HCl)로부터 커널을 차폐하고 SiC 증착 표면을 제공합니다.',
+      'FB-CVD는 입자를 꺼내지 않고(no unloading) 하나의 연속 공정에서 가스와 온도만 전환해 4층을 증착합니다.',
+      'SiC 증착 온도는 ~1,500–1,600 °C이며, ~800 °C는 페블 압착 후 Carbonization 온도입니다.'
+    ]
+  },
+  {
+    id:'Q4', n:4, type:'mc', topic:'W8 · Pebble Bed vs Prismatic', source:'W8 p.4, 9 · W9 p.27',
+    prompt:'Which feature correctly distinguishes a Pebble-Bed HTGR from a Prismatic HTGR?',
+    prompt_ko:'페블베드(Pebble-Bed) HTGR을 프리즈매틱(Prismatic) HTGR과 올바르게 구별한 특징은?',
+    choices:[
+      'Pebble-bed cores allow continuous online refueling, so excess reactivity is small and all control rods can be placed in the side reflector.',
+      'Pebble-bed cores use fixed hexagonal graphite blocks and require periodic shutdown for batch reloading.',
+      'Prismatic cores circulate spherical fuel elements downward by gravity through the bottom outlet.',
+      'Prismatic cores use upward helium flow, whereas pebble-bed cores use downward helium flow.'
+    ],
+    choices_ko:[
+      '페블베드 노심은 연속 온라인 재장전이 가능해 잉여반응도가 작고, 모든 제어봉을 측면 반사체에 배치할 수 있다.',
+      '페블베드 노심은 고정된 육각형 흑연 블록을 사용하며 주기적 정지 후 배치 재장전이 필요하다.',
+      '프리즈매틱 노심은 구형 연료를 중력으로 하부 출구까지 순환시킨다.',
+      '프리즈매틱 노심은 상향 헬륨 유동을, 페블베드 노심은 하향 헬륨 유동을 사용한다.'
+    ],
+    correct:0,
+    explanation:'페블베드는 6 cm 구형 연료의 온라인 다회 순환 재장전으로 잉여반응도가 작아 노심 내부 제어봉 없이 측면 반사체에만 제어봉·소형흡수구(SAS) 채널을 둡니다.',
+    ce:[
+      '정답! 온라인 재장전 → 작은 잉여반응도 → 모든 제어봉·예비정지 채널을 측면 반사체에 배치할 수 있습니다.',
+      '고정 육각형 흑연 블록과 정지 시 배치 재장전은 프리즈매틱(Prismatic)의 특징입니다.',
+      '구형 연료의 중력 하강 순환은 페블베드의 특징입니다.',
+      '강의에 나온 모든 대표 HTGR(페블베드·프리즈매틱 모두)은 노심 내 하향(downward) 헬륨 유동을 사용합니다.'
+    ]
+  },
+  {
+    id:'Q5', n:5, type:'mc', topic:'W9 · 1차 계통 동축배관 & RPV 냉각', source:'W9 p.12 · W11 p.15',
+    prompt:'In a modular HTGR primary loop, why does cold helium first flow upward along the reactor pressure vessel (RPV) wall before flowing downward through the core?',
+    prompt_ko:'모듈형 HTGR 1차 계통에서 저온 헬륨이 노심으로 하향 유입되기 전에 먼저 원자로 압력용기(RPV) 벽면을 따라 위로 흐르는 이유는?',
+    choices:[
+      'To heat the steel RPV wall above 750 °C so thermal radiation is maximized during normal operation',
+      'To keep the steel RPV near the cold inlet temperature (≤ ~371 °C) and prevent thermal stress or material degradation',
+      'To boil the helium coolant into a two-phase mixture before entering the top plenum',
+      'To bypass the steam generator and send hot gas directly to the circulator'
+    ],
+    choices_ko:[
+      '정상 운전 중 열복사를 극대화하기 위해 강철 RPV 벽면을 750 °C 이상으로 가열하기 위해',
+      '강철 RPV를 저온 입구 온도 부근(≤ ~371 °C)으로 유지해 열응력과 재료 열화를 방지하기 위해',
+      '상부 플레넘 진입 전 헬륨 냉각재를 이상(two-phase) 혼합물로 비등시키기 위해',
+      '증기발생기를 우회해 고온 가스를 순환기로 직접 보내기 위해'
+    ],
+    correct:1,
+    explanation:'노심 출구는 ~750 °C에 달하지만 SA508/533 같은 원자로용기 합금강은 ~371 °C 이하로 유지해야 합니다. 동축배관 외부 환형 유로로 들어온 저온 He(250–325 °C)가 RPV 내벽을 식히며 올라간 뒤 노심으로 내려갑니다.',
+    ce:[
+      '강철 RPV가 750 °C에 노출되면 재료 강도 저하·취성이 발생하므로 정반대입니다.',
+      '정답! 저온 헬륨이 RPV 내벽과 직접 접촉해 용기를 ≤ ~371 °C로 보호합니다.',
+      '헬륨은 전 운전 영역에서 상변화가 없는 단상(single-phase) 불활성 기체입니다.',
+      '고온 가스는 내부 단열 hot duct를 통해 증기발생기(SG)로 들어가 냉각된 뒤 상부 순환기로 돌아옵니다.'
+    ]
+  },
+  {
+    id:'Q6', n:6, type:'mc', topic:'W10 · Steam Rankine vs Brayton', source:'W10 p.8–9, 12',
+    prompt:'Although a helium Brayton cycle overtakes the steam Rankine cycle in efficiency above ~700 °C, why do current commercial HTGR designs (such as Xe-100) still adopt a steam Rankine cycle?',
+    prompt_ko:'약 700 °C 이상에서 헬륨 브레이튼 사이클이 증기 랭킨 사이클의 효율을 추월함에도, Xe-100 같은 현재 상용 HTGR 설계가 여전히 증기 랭킨 사이클을 채택하는 이유는?',
+    choices:[
+      'Steam Rankine components are commercially mature (high TRL) and validated for nuclear licensing, whereas high-T helium turbines face material, sealing, and regulatory challenges.',
+      'Brayton cycles require phase change of helium, which causes turbine blade erosion.',
+      'Steam Rankine cycles can directly supply 900 °C process heat without an intermediate heat exchanger.',
+      'Helium cannot be compressed adiabatically in a closed gas turbine loop.'
+    ],
+    choices_ko:[
+      '증기 랭킨 기기는 상용 성숙도(높은 TRL)와 원자력 인허가 신뢰성이 검증된 반면, 고온 헬륨 터빈은 재료·밀봉(누설)·규제 장벽이 크기 때문이다.',
+      '브레이튼 사이클은 헬륨의 상변화가 필요해 터빈 블레이드 침식을 유발하기 때문이다.',
+      '증기 랭킨 사이클은 중간열교환기(IHX) 없이 900 °C 공정열을 직접 공급할 수 있기 때문이다.',
+      '헬륨은 폐쇄 가스터빈 루프에서 단열 압축이 불가능하기 때문이다.'
+    ],
+    correct:0,
+    explanation:'브레이튼은 고온 효율이 높지만 고온·고압 터빈 재료, 헬륨 누설(sealing), 블레이드 상호작용, 낮은 TRL과 규제 불확실성이 큽니다. 그래서 상용 HTGR은 검증된 초임계/과열 증기 Rankine(540–565 °C, 16–17 MPa)을 채택합니다.',
+    ce:[
+      '정답! 높은 TRL, 수십 년 운전 경험, 규제·인허가 확실성 때문에 현실적으로 Rankine을 선택합니다.',
+      '상변화(응축·비등)를 쓰는 것은 Rankine이며, Brayton은 전 루프가 단상 기체입니다.',
+      '터빈 증기는 최대 ~565 °C에 제한되므로 800–900 °C 공정열에는 IHX를 통한 고온 헬륨이 필요합니다.',
+      '브레이튼 사이클은 단열(등엔트로피) 압축·등압 가열·단열 팽창·등압 냉각으로 구성됩니다.'
+    ]
+  },
+  {
+    id:'Q7', n:7, type:'mc', topic:'W10 · 고온 공정열 루프(IHX)', source:'W10 p.17',
+    prompt:'Why must an HTGR use an Intermediate Heat Exchanger (IHX) with a secondary helium loop to drive the S–I thermochemical cycle (~850 °C) or steam methane reforming (800–900 °C)?',
+    prompt_ko:'HTGR이 S–I 열화학 사이클(~850 °C)이나 메탄 수증기 개질(800–900 °C)을 구동할 때 중간열교환기(IHX)와 2차 헬륨 루프를 사용해야 하는 이유는?',
+    choices:[
+      'Turbine steam is limited to ≤ ~565 °C, so high-temperature heat must be transferred from hot primary helium while keeping the chemical plant isolated from the primary circuit.',
+      'An IHX lowers the core outlet temperature from 950 °C down to 300 °C for district heating.',
+      'The S–I cycle requires electricity rather than heat, which is generated inside the IHX.',
+      'Water cannot be used as a feedstock in hydrogen production unless it passes through the reactor core.'
+    ],
+    choices_ko:[
+      '터빈 증기는 ≤ ~565 °C로 제한되므로 고온 1차 헬륨에서 직접 열을 전달하되 화학 플랜트를 1차 계통과 격리해야 하기 때문이다.',
+      'IHX는 지역난방을 위해 노심 출구온도를 950 °C에서 300 °C로 낮추는 장치이기 때문이다.',
+      'S–I 사이클은 열이 아니라 전기를 필요로 하며, IHX 내부에서 전기가 생산되기 때문이다.',
+      '수소 생산용 원료수는 원자로 노심을 직접 통과해야만 사용할 수 있기 때문이다.'
+    ],
+    correct:0,
+    explanation:'증기 터빈 계통은 최대 ~565 °C 한계가 있어 800–900 °C 공정을 구동할 수 없습니다. 850–950 °C(VHTR/HTTR)의 1차 He 열을 IHX로 2차 He 루프에 전달해 원자로 건물 밖 수소 플랜트로 안전하게 격리·공급합니다.',
+    ce:[
+      '정답! 증기 온도 한계(≤565 °C) 극복 + 1차 계통과 외부 화학 플랜트의 물리적 격리가 IHX의 두 가지 핵심 목적입니다.',
+      '300 °C 이하 지역난방·담수화는 저온 증기 추기로 충분하며 IHX의 목적이 아닙니다.',
+      'S–I 사이클은 전기 없이 열만으로 물을 분해하는 열화학 공정이며, IHX는 열교환기입니다.',
+      '원료수(H₂O)는 원자로 1차 노심에 절대 넣지 않으며, 격리된 외부 수소 플랜트에서 반응합니다.'
+    ]
+  },
+  {
+    id:'Q8', n:8, type:'mc', topic:'W11 · PLOFC vs DLOFC', source:'W11 p.23–25, 28',
+    prompt:'Why does a Depressurized Loss of Forced Cooling (DLOFC) accident result in a higher peak fuel temperature than a Pressurized Loss of Forced Cooling (PLOFC) accident?',
+    prompt_ko:'감압 강제냉각상실(DLOFC) 사고가 가압 강제냉각상실(PLOFC) 사고보다 더 높은 최고 핵연료 온도를 보이는 이유는?',
+    choices:[
+      'In DLOFC, negative temperature feedback stops working so fission power continues at 100%.',
+      'In DLOFC, primary pressure drops to ~1 bar so helium density collapses and natural convection is essentially lost.',
+      'In DLOFC, the passive RCCS automatically shuts down when pressure decreases.',
+      'In PLOFC, liquid water is injected directly into the graphite core to quench the fuel.'
+    ],
+    choices_ko:[
+      'DLOFC에서는 음의 온도 피드백이 작동하지 않아 핵분열 출력이 100%로 유지되기 때문이다.',
+      'DLOFC에서는 1차 압력이 ~1 bar로 떨어져 헬륨 밀도가 급감하고 자연대류가 거의 사라지기 때문이다.',
+      'DLOFC에서는 압력이 낮아지면 피동 RCCS가 자동으로 정지하기 때문이다.',
+      'PLOFC에서는 흑연 노심에 액체 물을 직접 주입해 핵연료를 급랭시키기 때문이다.'
+    ],
+    correct:1,
+    explanation:'PLOFC는 60–70 bar 압력이 유지되어 중력 기반 자연대류가 열을 분산시키지만, DLOFC는 ~1 bar로 감압되어 He 밀도가 붕괴하므로 자연대류가 거의 불가능해지고 전도·복사→RCCS에만 의존하게 됩니다.',
+    ce:[
+      'PLOFC와 DLOFC 모두 강한 음의 온도 피드백으로 핵분열 출력은 수 분 내에 스스로 급감합니다.',
+      '정답! 감압 → He 밀도 급감 → 자연대류 상실 → 노심 열이 덜 분산되어 최고 온도가 ~1,600 °C 한계에 더 가까워집니다(그래도 한계 이하 유지).',
+      'RCCS는 압력·전원·펌프와 무관하게 상시 작동하는 피동 계통입니다.',
+      'HTGR에 물을 넣으면 반응도 상승 및 증기–흑연 산화(SGTR) 문제가 발생하므로 절대 물을 주입하지 않습니다.'
+    ]
+  },
+  {
+    id:'Q9', n:9, type:'mc', topic:'W11-1 · LMP 안전분류 (LBE)', source:'W11-1 p.15',
+    prompt:'In the U.S. Licensing Modernization Project (LMP) framework, which statement correctly describes Design Basis Accidents (DBAs)?',
+    prompt_ko:'미국 LMP(인허가 현대화 프로젝트) 체계에서 설계기준사고(DBA)를 올바르게 설명한 것은?',
+    choices:[
+      'DBAs have a mandatory frequency range of 5×10⁻⁷ to 1×10⁻⁴ per year and allow partial SSC failures.',
+      'DBAs are expected to occur one or more times during plant life (≥ 1×10⁻² / year).',
+      'DBAs are derived from DBEs with no frequency requirement and are analyzed conservatively crediting only safety-related SSCs.',
+      'DBAs replace PRA entirely with a purely qualitative checklist without dose limits.'
+    ],
+    choices_ko:[
+      'DBA는 연간 5×10⁻⁷–1×10⁻⁴의 빈도 기준을 가지며 부분적인 SSC 고장을 허용한다.',
+      'DBA는 원전 수명 중 1회 이상 발생이 예상되는 사건(≥ 1×10⁻²/년)이다.',
+      'DBA는 DBE에서 도출되며 별도 빈도 요건 없이 오직 안전관련(safety-related) SSC만 인정해 보수적으로 해석한다.',
+      'DBA는 선량 한도 없이 순수 정성적 체크리스트로 PRA를 완전히 대체한다.'
+    ],
+    correct:2,
+    explanation:'LBE 4범주 핵심 구분: AOO(≥10⁻²/yr), DBE(10⁻⁴–10⁻²/yr), BDBE(5×10⁻⁷–10⁻⁴/yr), 그리고 DBA는 DBE에서 도출(빈도 요건 없음)하여 오직 safety-related SSC만 인정 + 보수적 가정으로 선량 한도 충족을 입증합니다.',
+    ce:[
+      '5×10⁻⁷–1×10⁻⁴/년, 부분 고장 허용은 BDBE(설계기준초과사건)의 정의입니다.',
+      '≥ 1×10⁻²/년은 AOO(예상운전과도)의 정의입니다.',
+      '정답! DBA는 DBE에서 도출되며(no frequency requirement), 안전관련 SSC만 인정하는 보수적 인허가 해석입니다.',
+      'LMP는 설계 초기부터 PRA를 통합하고 10 CFR 50.34 / 100 / EPA PAG 등 규제 선량 한도를 기준으로 평가합니다.'
+    ]
+  },
+  {
+    id:'Q10', n:10, type:'mc', topic:'W12 · 원자력 수소 생산 4대 경로', source:'W12 p.27, 29–30',
+    prompt:'Which pairing of nuclear hydrogen production technology and its required reactor energy input is CORRECT?',
+    prompt_ko:'원자력 수소 생산 기술과 원자로에서 공급받아야 하는 에너지 형태가 올바르게 짝지어진 것은?',
+    choices:[
+      'Iodine–Sulfur (IS) thermochemical cycle — High-temperature heat only (~850 °C), no electricity needed for water splitting',
+      'High-Temperature Steam Electrolysis (SOEC) — Low-temperature electricity only (< 100 °C), no heat needed',
+      'Alkaline Water Electrolysis (AWE) — High-temperature heat only (~850 °C) via an IHX',
+      'Steam Methane Reforming (SMR) with HTGR — Completely eliminates all CO₂ from both fuel combustion and the reforming reaction without CCUS'
+    ],
+    choices_ko:[
+      '요오드–황(IS) 열화학 사이클 — 고온 열만 필요(~850 °C), 물 분해 자체에 전기 불필요',
+      '고온수증기전해(SOEC) — 저온 전기만 필요(< 100 °C), 열 불필요',
+      '알칼라인 수전해(AWE) — IHX를 통한 고온 열만 필요(~850 °C)',
+      'HTGR 연계 메탄 수증기 개질(SMR) — CCUS 없이도 연소 CO₂와 개질 반응 CO₂를 모두 100% 제거'
+    ],
+    correct:0,
+    explanation:'4대 경로 핵심: AWE/PEM = 전기(<100 °C) / SMR = 열(800–900 °C, 연소 CO₂만 제거) / SOEC = 열+전기(700–900 °C) / IS 사이클 = 열만(~850 °C, CO₂ 없음).',
+    ce:[
+      '정답! IS 사이클은 3개 화학 반응(Bunsen ~120 °C, H₂SO₄ 분해 ~850 °C, HI 분해 ~450 °C)이 폐루프로 순환하며 열만으로 물을 분해합니다.',
+      'SOEC는 700–900 °C 고온에서 열과 전기를 함께 공급받아 고효율로 수소를 생산합니다.',
+      'AWE는 60–90 °C(<100 °C)에서 전기만으로 물을 분해하는 저온 수전해로 LWR에서도 가능합니다.',
+      'HTGR 열은 개질 가열용 연료 연소 CO₂를 없애주지만, 개질/WGS 반응 자체에서 나오는 공정 CO₂는 남으므로 Blue 수소를 만들려면 CCUS가 필요합니다.'
+    ]
+  },
+  {
+    id:'Q11', n:11, type:'written', topic:'W6 · TRISO 4층 & UCO 장점', source:'W6 p.6, 10–12',
+    prompt:'List the four coating layers of a TRISO particle from inside to outside and briefly state one key role of each layer. Then explain why UCO kernels allow higher burnup than UO₂ kernels.',
+    prompt_ko:'TRISO 입자의 4개 피복층을 안쪽에서 바깥쪽 순서로 쓰고 각 층의 핵심 역할을 1가지씩 간략히 서술하시오. 이어서 UCO 연료핵이 UO₂보다 높은 연소도를 허용하는 이유를 설명하시오.',
+    model:'From inside to outside, a TRISO particle has four coating layers around the fuel kernel: (1) the porous Buffer layer absorbs fission gas/CO pressure and accommodates swelling and fission recoils; (2) the Inner PyC (IPyC) layer protects the kernel from corrosive HCl during SiC deposition and provides a deposition surface; (3) the SiC layer serves as the main structural layer and primary barrier against metallic fission products; and (4) the Outer PyC (OPyC) layer protects SiC during handling and bonds to the graphite matrix. UCO (a mixture of UO₂ and UCₓ) allows higher burnup (~20% FIMA vs. ~11% FIMA for UO₂) because its carbide phase getters excess oxygen, suppressing CO gas formation, internal pressure, and SiC corrosion.',
+    model_ko:'안쪽에서 바깥쪽 순서로 TRISO 입자는 연료핵 주위에 4개 피복층을 가진다: (1) 다공성 Buffer 층은 핵분열가스/CO 압력을 수용하고 팽윤과 핵분열 반동을 흡수한다; (2) Inner PyC(IPyC) 층은 SiC 증착 중 부식성 HCl로부터 연료핵을 보호하고 증착면을 제공한다; (3) SiC 층은 주 구조층이자 금속성 핵분열생성물의 1차 방벽이다; (4) Outer PyC(OPyC) 층은 취급 중 SiC를 보호하고 흑연 매트릭스와 결합한다. UCO(UO₂와 UCₓ의 혼합물)는 탄화물 상이 잉여 산소를 포집해 CO 가스 생성·내부 압력·SiC 부식을 억제하므로 UO₂(~11% FIMA)보다 높은 연소도(~20% FIMA)를 달성할 수 있다.',
+    keywords:'Buffer (gas/swelling) → IPyC (HCl shield) → SiC (structure + metallic FP barrier) → OPyC (handling/matrix bond) | UCO carbide phase getters excess O → suppresses CO & SiC attack (~20% vs ~11% FIMA)',
+    explanation:'가장 출제 확률이 높은 기본 서술형입니다. 4층 순서(Buffer → IPyC → SiC → OPyC)와 각 1줄 핵심 기능, 그리고 UCO의 "excess oxygen gettering → less CO → less SiC attack" 인과만 정확히 쓰면 만점입니다.',
+    checklist:[
+      '4층 순서: Buffer → IPyC → SiC → OPyC',
+      'Buffer(가스·팽윤) & IPyC(HCl 보호·증착면)',
+      'SiC(주 구조·금속 FP 차단) & OPyC(취급 보호·매트릭스 결합)',
+      'UCO 탄화물이 잉여 산소 포집 → CO 억제·SiC 부식 방지 → ~20% FIMA'
+    ]
+  },
+  {
+    id:'Q12', n:12, type:'written', topic:'W8+W11 · DLOFC vs PLOFC & 피동 붕괴열 제거', source:'W8 p.10 · W11 p.6, 23–25, 28',
+    prompt:'Explain why the peak fuel temperature is higher in DLOFC than in PLOFC. Then describe the passive decay-heat removal path in an HTGR and the role of the RCCS.',
+    prompt_ko:'DLOFC에서 최고 핵연료 온도가 PLOFC보다 더 높아지는 이유를 설명하시오. 이어서 HTGR의 피동 붕괴열 제거 경로와 RCCS의 역할을 서술하시오.',
+    model:'In both PLOFC and DLOFC, fission power drops rapidly due to strong negative temperature feedback. However, in PLOFC the primary helium pressure stays high (60–70 bar), allowing gravity-driven natural convection to redistribute heat. In DLOFC, helium depressurizes to ~1 bar, so gas density collapses and natural convection is essentially lost, causing a higher peak fuel temperature. Nevertheless, low power density and huge graphite thermal inertia keep the fuel below the ~1,600 °C TRISO limit as decay heat travels passively from the core through the reflector and core barrel (conduction and radiation) to the RPV, and radiates across the cavity to the passive RCCS panels, which reject heat to the atmosphere by natural circulation of air or water. The RCCS operates without pumps or external power to keep the RPV below ~500 °C and protect the cavity concrete wall.',
+    model_ko:'PLOFC와 DLOFC 모두 강한 음의 온도 피드백으로 핵분열 출력이 빠르게 떨어진다. 그러나 PLOFC에서는 1차 헬륨 압력이 60–70 bar로 유지되어 중력 자연대류가 열을 분산시키는 반면, DLOFC에서는 ~1 bar로 감압되어 헬륨 밀도가 붕괴하고 자연대류가 거의 사라지므로 최고 연료온도가 더 높아진다. 그럼에도 낮은 출력밀도와 큰 흑연 열관성 덕분에 붕괴열은 노심 → 반사체·노심배럴(전도+복사) → RPV → 공동(복사) → 피동 RCCS 패널 → 대기(공기/물 자연순환)로 피동 제거되어 연료온도가 ~1,600 °C TRISO 한계 이하에 머문다. RCCS는 펌프·전원 없이 RPV를 ~500 °C 이하로 유지하고 공동 콘크리트 벽을 보호한다.',
+    keywords:'PLOFC (60–70 bar, natural convection) vs DLOFC (~1 bar, density collapses, no natural convection) | Core → Reflector/Barrel → RPV → Radiation → RCCS (air/water natural circ., RPV <500 °C) → Atmosphere (<1,600 °C TRISO limit)',
+    explanation:'핵심 비교(압력 유지·자연대류 vs 감압·밀도 붕괴·자연대류 상실) + 5단계 열전달 경로(Core → Reflector → RPV → RCCS → Atmosphere) + RCCS 역할(무전원·RPV <500 °C·콘크리트 보호)을 연결해서 쓰면 완벽합니다.',
+    checklist:[
+      'PLOFC(60–70 bar, 자연대류 유지) vs DLOFC(~1 bar, 밀도 붕괴·자연대류 상실)',
+      '저출력밀도 + 흑연 큰 열관성 → ~1,600 °C TRISO 한계 이하 유지',
+      '피동 경로: Core → Reflector/Barrel → RPV → Radiation → RCCS → Atmosphere',
+      'RCCS 역할: 무전원/무펌프 피동 냉각, RPV <500 °C 유지 & 콘크리트 보호'
+    ]
+  },
+  {
+    id:'Q13', n:13, type:'written', topic:'W10+W12 · HTGR 수소생산 (SOEC vs IS)', source:'W10 p.17–18 · W12 p.27, 29–30',
+    prompt:'Explain why HTGRs are more suitable for hydrogen production than conventional LWRs. Compare High-Temperature Steam Electrolysis (SOEC) and the Iodine–Sulfur (IS) thermochemical cycle in terms of required energy input, operating temperature, and one main challenge.',
+    prompt_ko:'HTGR이 기존 경수로(LWR)보다 수소 생산에 더 적합한 이유를 설명하시오. 그리고 고온수증기전해(SOEC)와 요오드–황(IS) 열화학 사이클을 필요 에너지 형태, 운전 온도, 주요 과제 1가지 관점에서 비교하시오.',
+    model:'Conventional LWRs operate at ~300–320 °C and can supply only electricity for low-temperature electrolysis (AWE/PEM). In contrast, HTGRs operate at 750–950 °C (using TRISO fuel, graphite, and helium) and possess strong inherent safety, allowing them to supply high-temperature heat directly near industrial sites. SOEC operates at 700–900 °C using both high-temperature heat (steam) and electricity across a zirconia-based solid ceramic electrolyte (reversible with SOFC), achieving very high efficiency with zero CO₂; its key challenge is cell/electrode durability at high temperatures (HTGR coupling is still conceptual). The IS cycle splits water using heat only (~850 °C for H₂SO₄ decomposition via an IHX, plus ~450 °C HI decomposition and ~120 °C Bunsen reaction) with no CO₂ and 40–50% expected efficiency, but strongly corrosive H₂SO₄ and HI currently keep it at the lab-to-pilot scale.',
+    model_ko:'기존 LWR은 ~300–320 °C에서 운전해 저온 수전해(AWE/PEM)용 전기만 공급할 수 있다. 반면 HTGR은 TRISO·흑연·헬륨 조합으로 750–950 °C 고온열을 공급하고 고유안전성이 높아 산업단지 인접 배치와 직접 고온 수소 생산이 가능하다. SOEC는 700–900 °C에서 지르코니아 고체 세라믹 전해질로 고온 열(증기)과 전기를 함께 사용해(SOFC와 가역) CO₂ 없이 고효율을 내지만, 고온 내구성과 HTGR 연계 실증이 과제다. IS 사이클은 IHX를 통한 ~850 °C 열(H₂SO₄ 분해 ~850 °C, HI 분해 ~450 °C, Bunsen ~120 °C)만으로 CO₂ 없이 물을 분해(예상효율 40–50%)하지만, 강부식성 H₂SO₄와 HI 때문에 아직 실험실~파일럿 단계에 머물러 있다.',
+    keywords:'LWR (~320 °C, electricity only) vs HTGR (750–950 °C heat + inherent safety) | SOEC: 700–900 °C, heat + electricity, zirconia O²⁻, durability/conceptual coupling | IS: ~850 °C heat only via IHX, H₂SO₄/HI corrosion (lab-to-pilot)',
+    explanation:'12주차 마지막 정리 슬라이드(W12 p.30)의 핵심 총결론입니다. LWR과 HTGR의 온도·안전성 차이 1문장 + SOEC(열+전기, 700–900 °C, 내구성) + IS(열만, ~850 °C IHX, H₂SO₄/HI 부식) 3가지만 짚으면 깔끔하게 정리됩니다.',
+    checklist:[
+      'LWR(~300–320 °C, 전기만) vs HTGR(750–950 °C 고온열 + 고유안전·산단 인접)',
+      'SOEC: 700–900 °C, 열+전기, 지르코니아 전해질(SOFC 가역), 고온 내구성/연계 초기 단계',
+      'IS 사이클: ~850 °C(H₂SO₄ 분해) 열만 필요(IHX), CO₂ 없음(40–50% 예상)',
+      'IS 과제: 강부식성 H₂SO₄·HI로 실험실~파일럿 단계'
+    ]
+  }
+];
+
+const KEY = 'susaengwon-quick30-20261210-v1';
+let st = { ans:{}, rev:{}, chk:{}, graded:false, koAll:false, koQ:{}, theme:'light' };
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (s) st = { ...st, ...s }; } catch(e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){} }
+let tj;
+function toast(m){ const el=$('toast'); el.textContent=m; el.hidden=false; clearTimeout(tj); tj=setTimeout(()=>el.hidden=true, 2200); }
+function isKo(id){ return st.koAll ? !st.koQ[id] : Boolean(st.koQ[id]); }
+function answered(q){ return q.type==='mc' ? Number.isInteger(st.ans[q.id]) : Boolean(String(st.ans[q.id]||'').trim()); }
+
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme', st.theme);
+  const d = st.theme==='dark';
+  $('themeBtn').textContent = d ? '☀️' : '🌙';
+  $('themeColorMeta').setAttribute('content', d ? '#0a1210' : '#12342b');
+}
+function applyKoBtn(){
+  $('koAllBtn').textContent = st.koAll ? '한글 ON' : '한글 OFF';
+  $('koAllBtn').classList.toggle('on', st.koAll);
+}
+
+function renderJumpAndScore(){
+  const mcs = QUESTIONS.filter(q=>q.type==='mc');
+  const done = mcs.filter(answered).length;
+  const checked = mcs.filter(q=>st.graded || st.rev[q.id]);
+  if (st.graded) {
+    const right = mcs.filter(q=>st.ans[q.id]===q.correct).length;
+    $('scoreText').textContent = `채점 완료: 객관식 ${right} / 10 정답`;
+  } else if (checked.length) {
+    const right = checked.filter(q=>st.ans[q.id]===q.correct).length;
+    $('scoreText').textContent = `확인 ${right}/${checked.length} 정답 · 응답 ${done}/10`;
+  } else {
+    $('scoreText').textContent = `객관식 ${done} / 10 응답`;
+  }
+  $('jumpGrid').innerHTML = QUESTIONS.map(q=>{
+    let c = 'jbtn' + (q.type!=='mc' ? ' wr' : '');
+    if (q.type==='mc' && (st.graded || st.rev[q.id]) && answered(q)) c += st.ans[q.id]===q.correct ? ' ok' : ' no';
+    else if (answered(q)) c += ' ans';
+    return `<button type="button" class="${c}" data-jump="${q.id}">${q.type==='mc' ? q.n : '서'+(q.n-10)}</button>`;
+  }).join('');
+}
+
+function renderCard(q){
+  const a = st.ans[q.id], show = Boolean(st.rev[q.id]), ko = isKo(q.id);
+  const graded = q.type==='mc' && (st.graded || show);
+  let badgeRes = '';
+  if (graded && answered(q)) badgeRes = a===q.correct ? '<span class="res ok">정답</span>' : '<span class="res no">오답</span>';
+
+  let body = '';
+  if (q.type==='mc') {
+    body = `<div class="choices">${q.choices.map((c,i)=>{
+      const L = String.fromCharCode(65+i);
+      const cls = ['choice', a===i?'sel':'', graded&&i===q.correct?'cor':'', graded&&a===i&&i!==q.correct?'wrg':''].filter(Boolean).join(' ');
+      return `<label class="${cls}"><input type="radio" name="${q.id}" value="${i}" data-mc="${q.id}" ${a===i?'checked':''}><span class="cl">${L}</span><span class="ct" lang="en">${esc(c)}${ko?`<span class="cko">${esc(q.choices_ko[i])}</span>`:''}</span></label>`;
+    }).join('')}</div>`;
+  } else {
+    body = `<textarea data-wr="${q.id}" placeholder="Write key English sentences here (핵심 키워드부터 간단히 적어보세요)." lang="en" spellcheck="false">${esc(a||'')}</textarea>`;
+  }
+
+  let ansHtml = '';
+  if (q.type==='mc') {
+    const cL = String.fromCharCode(65+q.correct);
+    ansHtml = `<h4>정답: ${cL}</h4><p style="margin:4px 0 8px">${esc(q.explanation)}</p><div class="exp-list">${q.ce.map((t,i)=>{
+      const L = String.fromCharCode(65+i);
+      const cls = i===q.correct ? 'ok' : (a===i ? 'no' : '');
+      const tag = i===q.correct ? '[정답] ' : (a===i ? '[내 선택] ' : '');
+      return `<div class="exp-item ${cls}"><strong>${L}. ${tag}</strong>${esc(t)}</div>`;
+    }).join('')}</div>`;
+  } else {
+    ansHtml = `<h4>영어 모범답안</h4><div class="model" lang="en">${esc(q.model)}</div>
+      ${ko ? `<div class="ko-box" style="margin-top:8px"><strong>모범답안 번역:</strong> ${esc(q.model_ko)}</div>` : ''}
+      <div class="kw-box"><strong>🔑 직전 암기 키워드:</strong> ${esc(q.keywords)}</div>
+      <h4>풀이 포인트</h4><p style="margin:4px 0 6px">${esc(q.explanation)}</p>
+      <div class="chk-list">${q.checklist.map((c,i)=>`<label class="chk"><input type="checkbox" data-chk="${q.id}:${i}" ${st.chk[q.id+':'+i]?'checked':''}><span>${esc(c)}</span></label>`).join('')}</div>`;
+  }
+
+  return `<article class="card" id="card-${q.id}">
+    <div class="meta">
+      <span class="badge">${q.id} · ${q.type==='mc'?'객관식':'서술형'}</span>
+      <span class="badge badge-easy">표준 실전</span>
+      ${badgeRes}
+      <span class="src">${esc(q.topic)} (${esc(q.source)})</span>
+    </div>
+    <p class="prompt" lang="en">${esc(q.prompt)}</p>
+    ${ko ? `<div class="ko-box"><strong>한국어 번역:</strong> ${esc(q.prompt_ko)}</div>` : ''}
+    ${body}
+    <div class="acts">
+      <button type="button" class="${show?'':'primary'}" data-rev="${q.id}">${show?'해설 접기':(q.type==='mc'?'정답 확인':'모범답안 보기')}</button>
+      <button type="button" class="${ko?'pill-on':''}" data-ko="${q.id}">${ko?'번역 끄기':'한국어 번역'}</button>
+    </div>
+    <div class="ans-box" ${show?'':'hidden'}>${ansHtml}</div>
+  </article>`;
+}
+
+function renderAll(){
+  $('qList').innerHTML = QUESTIONS.map(renderCard).join('');
+  renderJumpAndScore();
+}
+function rerender(id){
+  const q = QUESTIONS.find(x=>x.id===id);
+  const el = $('card-'+id);
+  if (!q || !el) return;
+  const d = document.createElement('div');
+  d.innerHTML = renderCard(q);
+  el.replaceWith(d.firstElementChild);
+  renderJumpAndScore();
+}
+
+document.addEventListener('click', e=>{
+  const b = e.target.closest('button');
+  if (!b) return;
+  if (b.dataset.jump) {
+    const el = $('card-'+b.dataset.jump);
+    if (el) window.scrollTo({ top: Math.max(0, el.getBoundingClientRect().top + window.scrollY - 60), behavior:'smooth' });
+    return;
+  }
+  if (b.dataset.rev) {
+    const id = b.dataset.rev;
+    st.rev[id] = !st.rev[id];
+    save();
+    rerender(id);
+    const q = QUESTIONS.find(x=>x.id===id);
+    if (q && q.type==='mc' && st.rev[id]) {
+      if (!answered(q)) toast(`${id}: 정답과 해설을 열었습니다.`);
+      else toast(st.ans[id]===q.correct ? `${id}: 정답입니다!` : `${id}: 오답입니다. 선지 해설을 확인하세요.`);
+    }
+    return;
+  }
+  if (b.dataset.ko) {
+    const id = b.dataset.ko;
+    st.koQ[id] = !st.koQ[id];
+    save();
+    rerender(id);
+    return;
+  }
+});
+
+document.addEventListener('change', e=>{
+  const el = e.target;
+  if (el.dataset.mc) {
+    st.ans[el.dataset.mc] = Number(el.value);
+    save();
+    rerender(el.dataset.mc);
+  } else if (el.dataset.chk) {
+    st.chk[el.dataset.chk] = el.checked;
+    save();
+  }
+});
+document.addEventListener('input', e=>{
+  if (e.target.dataset.wr) {
+    st.ans[e.target.dataset.wr] = e.target.value;
+    save();
+    renderJumpAndScore();
+  }
+});
+
+$('gradeAllBtn').addEventListener('click', ()=>{
+  st.graded = true;
+  QUESTIONS.filter(q=>q.type==='mc').forEach(q=>{ st.rev[q.id] = true; });
+  save();
+  renderAll();
+  const right = QUESTIONS.filter(q=>q.type==='mc' && st.ans[q.id]===q.correct).length;
+  toast(`전체 채점 완료: 객관식 ${right} / 10 정답!`);
+});
+$('resetBtn').addEventListener('click', ()=>{
+  if (confirm('답안과 채점 기록을 초기화할까요?')) {
+    st = { ...st, ans:{}, rev:{}, chk:{}, graded:false };
+    save();
+    renderAll();
+    toast('초기화되었습니다.');
+  }
+});
+$('koAllBtn').addEventListener('click', ()=>{
+  st.koAll = !st.koAll;
+  st.koQ = {};
+  save();
+  applyKoBtn();
+  renderAll();
+});
+$('themeBtn').addEventListener('click', ()=>{
+  st.theme = st.theme==='dark' ? 'light' : 'dark';
+  save();
+  applyTheme();
+});
+
+// 30:00 Sprint Timer
+let rem = 1800, dl = 0, job = null;
+function drawT(){
+  const m = Math.floor(rem/60), s = rem%60;
+  $('timerVal').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  $('timerBtn').classList.toggle('run', Boolean(job));
+}
+$('timerBtn').addEventListener('click', ()=>{
+  if (job) { rem = Math.max(0, Math.ceil((dl - Date.now())/1000)); clearInterval(job); job = null; drawT(); return; }
+  if (rem <= 0) rem = 1800;
+  dl = Date.now() + rem*1000;
+  job = setInterval(()=>{
+    rem = Math.max(0, Math.ceil((dl - Date.now())/1000));
+    drawT();
+    if (!rem) { clearInterval(job); job = null; drawT(); toast('30분 완료! 시험 잘 보세요!'); }
+  }, 300);
+  drawT();
+});
+$('timerReset').addEventListener('click', ()=>{
+  clearInterval(job); job = null; rem = 1800; drawT(); toast('타이머를 30:00으로 초기화했습니다.');
+});
+
+applyTheme();
+applyKoBtn();
+drawT();
+renderAll();
+</script>
+</body>
+</html>

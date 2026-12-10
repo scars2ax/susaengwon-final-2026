@@ -1,9 +1,10 @@
 'use strict';
 
-const CACHE_NAME = 'susaengwon-final-pwa-v3';
+const CACHE_NAME = 'susaengwon-final-pwa-v4';
 const PRECACHE_URLS = [
   "./",
   "./index.html",
+  "./quick30.html",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
